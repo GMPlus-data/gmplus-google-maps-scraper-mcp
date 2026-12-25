@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.gmplus/google-maps-scraper-mcp",
+  "description": "Search Google Maps businesses and retrieve structured business data through MCP.",
+  "title": "Google Maps Scraper MCP - GMPlus",
+  "version": "1.0.0",
+  "websiteUrl": "https://gmplus.io/google-maps-scraper-mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gmplus.io/mcp",
+      "headers": [
+        {
+          "description": "Enter Bearer followed by your GMPlus API key.",
+          "isRequired": true,
+          "value": "Bearer {api_key}",
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "GMPlus MCP API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          },
+          "name": "Authorization"
+        }
+      ]
+    }
+  ]
+}
