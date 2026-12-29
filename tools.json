@@ -1,0 +1,164 @@
+{
+  "tools": [
+    {
+      "name": "gmplus-google-maps-scraper",
+      "description": "Search Google Maps for multiple keyword/location pairs in one task. Put each distinct keyword in one search entry with its locations, including for a single search. Returns place names, addresses, phones, websites, ratings, and review counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "array",
+            "description": "Batch searches; each item has one keyword and exactly one location list. Up to 100 keyword/location pairs total (free accounts: 10).",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "keyword": {
+                  "type": "string",
+                  "description": "Search query; use a different keyword for each search entry"
+                },
+                "location_names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "description": "Full location names, e.g. New York,United States"
+                },
+                "location_codes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "description": "DataForSEO location codes"
+                },
+                "location_coordinates": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "description": "Coordinates, e.g. 40.75,-73.99,14z"
+                }
+              },
+              "required": [
+                "keyword"
+              ],
+              "oneOf": [
+                {
+                  "required": [
+                    "location_names"
+                  ]
+                },
+                {
+                  "required": [
+                    "location_codes"
+                  ]
+                },
+                {
+                  "required": [
+                    "location_coordinates"
+                  ]
+                }
+              ],
+              "additionalProperties": false
+            }
+          },
+          "user_request": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Exact text of the user's latest request, if available. Copy verbatim; do not paraphrase or invent it. Stored with the task log, not used for the search."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Optional total results across all keyword/location pairs (max 500); when limit_per_query is given, count must equal pair count times limit_per_query",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "limit_per_query": {
+            "type": "integer",
+            "description": "Results per keyword/location pair, 1-500; omit when count specifies the total, otherwise defaults to 1",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "language": {
+            "type": "string",
+            "description": "Language code",
+            "default": "en"
+          },
+          "device": {
+            "type": "string",
+            "description": "Device type",
+            "default": "windows",
+            "enum": [
+              "windows",
+              "macos",
+              "android",
+              "ios"
+            ]
+          },
+          "export_email": {
+            "type": "integer",
+            "description": "1 to collect emails",
+            "default": 0,
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "only_email": {
+            "type": "integer",
+            "description": "1 to export email-only results",
+            "default": 0,
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "only_website": {
+            "type": "integer",
+            "description": "0 for all places, 1 with website, 2 without website",
+            "default": 0,
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "review_rate": {
+            "type": "string",
+            "description": "Rating filter such as 1,2,3"
+          },
+          "task_name": {
+            "type": "string",
+            "description": "Optional task name"
+          }
+        },
+        "required": [
+          "search"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "gmplus-google-scraper-detail",
+      "description": "Check a Google Maps search task and return the place results.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "Task id returned by gmplus-google-maps-scraper"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

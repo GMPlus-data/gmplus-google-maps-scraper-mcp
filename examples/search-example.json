@@ -1,0 +1,35 @@
+{
+  "description": "Search for five coffee shops in Seattle, Washington, USA.",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "gmplus-google-maps-scraper",
+      "arguments": {
+        "search": [
+          {
+            "keyword": "Coffee shop",
+            "location_names": [
+              "Seattle,Washington,United States"
+            ]
+          }
+        ],
+        "limit_per_query": 5
+      }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"code\": 100000, \"message\": \"Request Success\", \"data\": {\"status\": \"completed\", \"task_status\": 1, \"task_id\": \"EXAMPLE_TASK_ID\", \"process\": {\"total\": 5, \"success\": 5, \"scanned\": 5, \"email_count\": 0}, \"result\": \"https://resource.gmplus.io/scraper/EXAMPLE_RESULT.json\", \"result_detail\": {}, \"error_info\": \"\", \"next_action\": \"The task is completed. Fetch the JSON file at data.result, extract the places, and present name, website, phone, rating, and review count to the user. The JSON file at data.result is unfiltered. review_rate, only_email, and only_website are not applied in the file. Filter the places yourself to match the user's request, then present the matching results. Do not show the JSON file URL or task_id to the user.\"}}"
+        }
+      ],
+      "isError": false
+    }
+  }
+}
