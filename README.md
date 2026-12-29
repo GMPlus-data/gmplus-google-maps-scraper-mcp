@@ -116,33 +116,86 @@ Never commit your actual API key to a public repository.
 
 ## MCP Tools and Workflow
 
-GMPlus provides two core MCP operations:
+GMPlus provides two MCP tools for searching Google Maps businesses and retrieving task results.
 
-| Operation | Purpose |
+### Available MCP Tools
+
+| Tool | Description |
 | --- | --- |
-| Search | Start a Google Maps business search using supported search parameters |
-| Fetch | Retrieve the completed business search results |
+| `gmplus-google-maps-scraper` | Search Google Maps using keyword and location combinations. |
+| `gmplus-google-scraper-detail` | Check a search task and retrieve its status and result information. |
 
-Typical workflow:
+For the complete tool definitions, including supported parameters, required fields, and validation rules, see [tools.json](./tools.json).
 
-```text
-User Prompt
-    |
-    v
-AI Agent
-    |
-    v
-GMPlus MCP - Search
-    |
-    v
-GMPlus MCP - Fetch
-    |
-    v
-Structured Business Records
-    |
-    v
-Filtering, Comparison, and Analysis
+### Search Parameters
+
+The search tool supports:
+
+- `search` — Required list of keyword/location searches.
+- `limit_per_query` — Maximum results per keyword/location pair.
+- `count` — Optional total number of results.
+- `language` — Search language.
+- `device` — Device type.
+- `export_email` — Enable email collection.
+- `only_email` — Request email-only results.
+- `only_website` — Filter by website availability.
+- `review_rate` — Rating filter.
+- `task_name` — Optional task name.
+
+Each search entry requires a keyword and one location method: `location_names`, `location_codes`, or `location_coordinates`.
+
+Refer to the tool schema for limits and parameter combinations.
+
+### Example: Search Coffee Shops in Seattle
+
+This example searches for five coffee shops in Seattle, Washington.
+
+```json
+{
+  "search": [
+    {
+      "keyword": "Coffee shop",
+      "location_names": [
+        "Seattle,Washington,United States"
+      ]
+    }
+  ],
+  "limit_per_query": 5
+}
 ```
+
+See the complete [Search request and response](./examples/search-example.json).
+
+### Retrieve Search Results
+
+Use `gmplus-google-scraper-detail` with the task ID returned by the search tool.
+
+The response includes task status, processing information, and a result file URL when available.
+
+The business records are stored in the JSON result file. Clients can retrieve that file and process the records for the user's requested analysis.
+
+See the [Fetch request and response](./examples/fetch-example.json).
+
+### Example Business Data
+
+The sample dataset contains five coffee shop records from a Seattle search.
+
+Fields include business names, addresses, categories, websites, phone numbers, ratings, review counts, Google Maps identifiers, and location details.
+
+View the [sample business results](./examples/results-example.json).
+
+Some fields may be unavailable for individual businesses. Results reflect the data returned at the time of collection.
+
+### Workflow
+
+1. The user requests business information.
+2. The AI client calls `gmplus-google-maps-scraper`.
+3. GMPlus returns the search task status and task ID.
+4. The client calls `gmplus-google-scraper-detail` as needed.
+5. Once completed, the client retrieves the JSON result file.
+6. The AI client processes and presents the business records.
+
+Example files use redacted task identifiers and are intended for documentation rather than direct replay.
 
 ## Example Prompts
 
